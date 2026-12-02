@@ -1,4 +1,6 @@
-require('dotenv').config();
-require('./src/app');
+const { app, db } = require('./src/app');
+const env = require('./src/config/env');
 
-process.env.PORT || 3000
+app.listen(env.port, () => console.log(`${env.siteName} listening on ${env.port}`));
+
+process.on('SIGTERM', () => db.destroy().then(() => process.exit(0)));
